@@ -11,6 +11,7 @@ import {
   BookOpen, 
   Library, 
   ChevronRight, 
+  ChevronDown,
   CirclePlay, 
   CircleCheck, 
   Users, 
@@ -32,30 +33,105 @@ import {
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = React.useState(false);
-  const location = useLocation();
+  const navigationGroups = [
+    {
+      label: "Products",
+      to: "/#products",
+      items: [
+        { label: "Video Production", to: "/#video-production" },
+        { label: "Web Development", to: "/#web-development" },
+        { label: "Digital Marketing", to: "/#digital-marketing" },
+        { label: "Human Resources", to: "/#human-resources" },
+      ],
+    },
+    {
+      label: "Solutions",
+      to: "/solutions",
+      items: [
+        { label: "EdTech Companies", to: "/solutions#edtech-companies" },
+        { label: "Institutions", to: "/solutions#institutions" },
+        { label: "NGOs", to: "/solutions#ngos" },
+        { label: "Enterprise & Startups", to: "/solutions#enterprise-startups" },
+        { label: "Other Organizations", to: "/solutions#other-organizations" },
+      ],
+    },
+    {
+      label: "Resources",
+      to: "/blog",
+      items: [
+        { label: "Blog", to: "/blog" },
+        { label: "Vacancies", to: "/vacancies" },
+        { label: "Forum", to: "/forum" },
+      ],
+    },
+  ];
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          <div className="flex items-center">
-            <Link to="/" className="text-2xl font-bold font-display text-brand-700 tracking-tight">
-              Novaelp
+          <Link to="/" aria-label="Novaelp home" className="flex shrink-0 items-center">
+            <img
+              src="/novaelp.png"
+              alt="Novaelp"
+              className="h-10 w-auto object-contain"
+            />
+          </Link>
+
+          <div className="hidden lg:flex items-center gap-5 xl:gap-7">
+            <Link to="/about" className="text-sm font-medium text-slate-600 transition-colors hover:text-brand-600">
+              About Us
             </Link>
-          </div>
-          
-          <div className="hidden md:flex items-center space-x-8">
-            <Link to="/" className={`text-sm font-medium transition-colors ${location.pathname === '/' ? 'text-brand-600' : 'text-slate-600 hover:text-brand-600'}`}>Home</Link>
-            <Link to="/solutions" className={`text-sm font-medium transition-colors ${location.pathname === '/solutions' ? 'text-brand-600' : 'text-slate-600 hover:text-brand-600'}`}>Solutions</Link>
-            <Link to="/about" className={`text-sm font-medium transition-colors ${location.pathname === '/about' ? 'text-brand-600' : 'text-slate-600 hover:text-brand-600'}`}>About</Link>
-            <Link to="/blog" className={`text-sm font-medium transition-colors ${location.pathname === '/blog' ? 'text-brand-600' : 'text-slate-600 hover:text-brand-600'}`}>Blog</Link>
-            <Link to="/get-a-demo" className="bg-brand-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-700 transition-all shadow-md hover:shadow-lg active:scale-95">
-              Get A Demo
+            {navigationGroups.map((group) => (
+              <div key={group.label} className="group relative">
+                <Link
+                  to={group.to}
+                  aria-haspopup="true"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 transition-colors hover:text-brand-600"
+                >
+                  {group.label}
+                  <ChevronDown
+                    size={14}
+                    className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
+                  />
+                </Link>
+                <div className="invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="min-w-60 rounded-2xl border border-slate-100 bg-white p-2 shadow-xl">
+                    {group.items.map((item) => (
+                      <Link
+                        key={item.label}
+                        to={item.to}
+                        className="block rounded-xl px-4 py-3 text-sm text-slate-600 transition-colors hover:bg-brand-50 hover:text-brand-700"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+            <Link
+              to="/get-a-demo"
+              className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-brand-700 hover:shadow-lg active:scale-95"
+            >
+              Book a Demo
+            </Link>
+            <Link
+              to="/get-a-demo#contact"
+              className="text-sm font-medium text-slate-600 transition-colors hover:text-brand-600"
+            >
+              Contact Us
             </Link>
           </div>
 
-          <div className="md:hidden flex items-center">
-            <button onClick={() => setIsOpen(!isOpen)} className="text-slate-600">
+          <div className="flex items-center lg:hidden">
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              className="text-slate-600"
+              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isOpen}
+            >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
@@ -67,14 +143,51 @@ const Navbar = () => {
         <motion.div 
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-6 space-y-4"
+          className="max-h-[calc(100vh-5rem)] overflow-y-auto border-b border-slate-100 bg-white px-4 pb-6 pt-2 lg:hidden"
         >
-          <Link to="/" onClick={() => setIsOpen(false)} className="block text-base font-medium text-slate-600">Home</Link>
-          <Link to="/solutions" onClick={() => setIsOpen(false)} className="block text-base font-medium text-slate-600">Solutions</Link>
-          <Link to="/about" onClick={() => setIsOpen(false)} className="block text-base font-medium text-slate-600">About</Link>
-          <Link to="/blog" onClick={() => setIsOpen(false)} className="block text-base font-medium text-slate-600">Blog</Link>
-          <Link to="/get-a-demo" onClick={() => setIsOpen(false)} className="w-full bg-brand-600 text-white px-6 py-3 rounded-xl text-base font-semibold block text-center">
-            Get A Demo
+          <Link
+            to="/about"
+            onClick={() => setIsOpen(false)}
+            className="block py-3 text-base font-medium text-slate-700"
+          >
+            About Us
+          </Link>
+          {navigationGroups.map((group) => (
+            <div key={group.label} className="border-t border-slate-100 py-3">
+              <Link
+                to={group.to}
+                onClick={() => setIsOpen(false)}
+                className="block pb-2 text-base font-semibold text-slate-800"
+              >
+                {group.label}
+              </Link>
+              <div className="grid gap-1 pl-3">
+                {group.items.map((item) => (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    onClick={() => setIsOpen(false)}
+                    className="block rounded-lg py-2 text-sm text-slate-600"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+          <Link
+            to="/get-a-demo"
+            onClick={() => setIsOpen(false)}
+            className="mt-3 block w-full rounded-xl bg-brand-600 px-6 py-3 text-center text-base font-semibold text-white"
+          >
+            Book a Demo
+          </Link>
+          <Link
+            to="/get-a-demo#contact"
+            onClick={() => setIsOpen(false)}
+            className="block py-3 text-center text-base font-medium text-slate-700"
+          >
+            Contact Us
           </Link>
         </motion.div>
       )}
@@ -86,60 +199,50 @@ const Footer = () => {
   return (
     <footer className="bg-white border-t border-slate-100 pt-20 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 mb-16">
-          <div className="col-span-2 lg:col-span-2">
-            <span className="text-2xl font-bold font-display text-brand-700 tracking-tight mb-6 block">
-              Novaelp
-            </span>
-            <p className="text-slate-500 max-w-xs mb-8">
-              Empowering the next generation of learners through high-quality digital instruction and professional video content.
+        <div className="grid gap-12 mb-16 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="sm:col-span-2">
+            <Link to="/" aria-label="Novaelp home" className="mb-6 inline-flex">
+              <img
+                src="/novaelp.png"
+                alt="Novaelp"
+                className="h-10 w-auto object-contain"
+              />
+            </Link>
+            <p className="max-w-xs text-slate-500">
+              Empowering businesses through technology, creativity, and digital solutions.
             </p>
-            <div className="flex space-x-4">
-              <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 hover:bg-brand-100 hover:text-brand-600 transition-colors cursor-pointer">
-                <Users size={20} />
-              </div>
-              <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 hover:bg-brand-100 hover:text-brand-600 transition-colors cursor-pointer">
-                <CirclePlay size={20} />
-              </div>
-            </div>
           </div>
-          
+
           <div>
-            <h4 className="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Solutions</h4>
-            <ul className="space-y-4 text-slate-500 text-sm">
-              <li><Link to="/solutions" className="hover:text-brand-600 transition-colors">Video Production</Link></li>
-              <li><Link to="/solutions" className="hover:text-brand-600 transition-colors">Digital Curriculum</Link></li>
-              <li><Link to="/solutions" className="hover:text-brand-600 transition-colors">LMS Integration</Link></li>
-              <li><Link to="/solutions" className="hover:text-brand-600 transition-colors">Teacher Training</Link></li>
+            <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-slate-900">Products</h4>
+            <ul className="space-y-4 text-sm text-slate-500">
+              <li><Link to="/#video-production" className="transition-colors hover:text-brand-600">Video Production</Link></li>
+              <li><Link to="/#web-development" className="transition-colors hover:text-brand-600">Web Development</Link></li>
+              <li><Link to="/#digital-marketing" className="transition-colors hover:text-brand-600">Digital Marketing</Link></li>
+              <li><Link to="/#human-resources" className="transition-colors hover:text-brand-600">Human Resources</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Company</h4>
-            <ul className="space-y-4 text-slate-500 text-sm">
-              <li><Link to="/about" className="hover:text-brand-600 transition-colors">About Us</Link></li>
-              <li><a href="#" className="hover:text-brand-600 transition-colors">Careers</a></li>
-              <li><Link to="/blog" className="hover:text-brand-600 transition-colors">Blog</Link></li>
-              <li><Link to="/get-a-demo" className="hover:text-brand-600 transition-colors">Contact</Link></li>
+            <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-slate-900">Resources</h4>
+            <ul className="space-y-4 text-sm text-slate-500">
+              <li><Link to="/blog" className="transition-colors hover:text-brand-600">Blog</Link></li>
+              <li><Link to="/vacancies" className="transition-colors hover:text-brand-600">Vacancies</Link></li>
+              <li><Link to="/forum" className="transition-colors hover:text-brand-600">Forum</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Legal</h4>
-            <ul className="space-y-4 text-slate-500 text-sm">
-              <li><a href="#" className="hover:text-brand-600 transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-brand-600 transition-colors">Terms of Service</a></li>
-              <li><a href="#" className="hover:text-brand-600 transition-colors">Cookie Policy</a></li>
+            <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-slate-900">Contact</h4>
+            <ul className="space-y-4 text-sm text-slate-500">
+              <li><Link to="/get-a-demo" className="transition-colors hover:text-brand-600">Book a Demo</Link></li>
+              <li><Link to="/get-a-demo#contact" className="transition-colors hover:text-brand-600">Contact Us</Link></li>
             </ul>
           </div>
         </div>
         
-        <div className="border-t border-slate-100 pt-8 flex flex-col md:row justify-between items-center text-slate-400 text-xs">
+        <div className="flex flex-col items-center justify-between border-t border-slate-100 pt-8 text-xs text-slate-400 md:flex-row">
           <p>© 2026 Novaelp. All rights reserved.</p>
-          <div className="flex items-center space-x-2 mt-4 md:mt-0">
-            <CircleCheck size={14} className="text-emerald-500" />
-            <span>SOC2 Type II Certified</span>
-          </div>
         </div>
       </div>
     </footer>
@@ -168,149 +271,193 @@ const FeatureCard = ({ icon: Icon, title, description, delay }: { icon: any, tit
 );
 
 const Home = () => {
+  const services = [
+    {
+      id: "web-development",
+      icon: Globe,
+      title: "Website Development",
+      description:
+        "We design and develop modern, responsive websites that help businesses establish a strong digital presence and grow online.",
+    },
+    {
+      id: "digital-marketing",
+      icon: Target,
+      title: "Digital Marketing",
+      description:
+        "We help brands reach the right audience, strengthen their online visibility and turn digital attention into business opportunities.",
+    },
+    {
+      id: "human-resources",
+      icon: Briefcase,
+      title: "Human Resources",
+      description:
+        "We support businesses with practical HR solutions, talent management and the people-focused processes needed to grow.",
+    },
+    {
+      id: "video-production",
+      icon: Video,
+      title: "Digital Video & Content Creation",
+      description:
+        "From professional video editing to AI-powered video creation, we help brands produce compelling content that communicates and connects.",
+    },
+  ];
+
   return (
     <>
-      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_top_right,var(--color-brand-50),transparent_50%)]" />
-          <div className="absolute bottom-0 left-0 w-full h-1/2 bg-[radial-gradient(circle_at_bottom_left,var(--color-brand-50),transparent_50%)]" />
+      <section className="relative pt-36 pb-24 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-40 -right-40 w-[550px] h-[550px] rounded-full bg-blue-100/60 blur-3xl" />
+          <div className="absolute bottom-0 -left-40 w-[450px] h-[450px] rounded-full bg-orange-100/40 blur-3xl" />
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl">
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <div className="inline-flex items-center space-x-2 bg-brand-50 border border-brand-100 px-3 py-1 rounded-full mb-6">
-                <span className="flex h-2 w-2 rounded-full bg-brand-600 animate-pulse" />
-                <span className="text-xs font-bold text-brand-700 uppercase tracking-wider">Trusted by 500+ Schools</span>
-              </div>
-              <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 leading-[1.1] mb-6">
-                Transform Your School with <span className="text-brand-600">Premium</span> Digital Content
-              </h1>
-              <p className="text-xl text-slate-600 mb-10 leading-relaxed max-w-xl">
-                Novaelp empowers educators with professional video instruction and high-impact digital materials designed to boost student engagement and learning outcomes.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/get-a-demo" className="bg-brand-600 text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-brand-700 transition-all shadow-xl hover:shadow-brand-200 flex items-center justify-center group">
-                  Request a Demo
-                  <ChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <button className="bg-white text-slate-700 border border-slate-200 px-8 py-4 rounded-full text-lg font-bold hover:bg-slate-50 transition-all flex items-center justify-center">
-                  <CirclePlay className="mr-2 text-brand-600" />
-                  Watch Overview
-                </button>
-              </div>
-            </motion.div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 mb-8">
+                <span className="w-2 h-2 rounded-full bg-orange-500" />
+                Technology. Creativity. Innovation.
+              </span>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative"
-            >
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white">
-                <img 
-                  src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1200" 
-                  alt="Students using digital materials" 
-                  className="w-full h-auto"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6">
-                  <div className="bg-white/90 backdrop-blur p-4 rounded-2xl flex items-center space-x-4">
-                    <div className="bg-brand-100 p-2 rounded-lg">
-                      <Video className="text-brand-600" size={24} />
-                    </div>
-                    <div>
-                      <p className="text-sm font-bold text-slate-900">New: Interactive Science Series</p>
-                      <p className="text-xs text-slate-500">Available for grades 6-12</p>
-                    </div>
-                  </div>
-                </div>
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] text-slate-950 mb-8">
+                Empowering Businesses Through{" "}
+                <span className="text-blue-700">Technology,</span>{" "}
+                <span className="text-orange-500">Creativity</span> and
+                Innovation.
+              </h1>
+
+              <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mb-10">
+                Your vision. Our digital expertise. We combine technology,
+                creative thinking and practical business solutions to help
+                ambitious brands build, connect and grow.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  to="/get-a-demo"
+                  className="inline-flex items-center justify-center gap-3 bg-blue-700 text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-800 transition-all shadow-lg shadow-blue-700/20"
+                >
+                  Let's Work Together
+                  <ArrowRight size={19} />
+                </Link>
+
+                <Link
+                  to="/solutions"
+                  className="inline-flex items-center justify-center gap-3 border border-slate-300 text-slate-800 px-8 py-4 rounded-full font-semibold hover:border-blue-600 hover:text-blue-700 transition-all"
+                >
+                  Explore What We Do
+                  <ChevronRight size={19} />
+                </Link>
               </div>
             </motion.div>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20 pt-10 border-t border-slate-200">
+            {[
+              "Digital Expertise",
+              "Creative Thinking",
+              "Business Solutions",
+              "Global Ambition",
+            ].map((item) => (
+              <div key={item} className="flex items-center gap-3">
+                <span className="w-2 h-2 rounded-full bg-orange-500" />
+                <span className="text-sm sm:text-base font-semibold text-slate-700">
+                  {item}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="solutions" className="py-24 bg-slate-50">
+      <section id="products" className="scroll-mt-24 py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-4xl font-bold text-slate-900 mb-6">Comprehensive Solutions for Modern Schools</h2>
-            <p className="text-lg text-slate-600">
-              We bridge the gap between traditional teaching and digital excellence with tools designed for the classroom of tomorrow.
+          <div className="max-w-3xl mb-16">
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">
+              What We Do
+            </span>
+
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-950 mt-4 mb-6">
+              The expertise to move your business forward.
+            </h2>
+
+            <p className="text-lg text-slate-600 leading-relaxed">
+              We bring together digital capabilities and creative services
+              to help businesses solve problems, build stronger brands and
+              pursue new opportunities.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <FeatureCard 
-              icon={Video}
-              title="Video Content"
-              description="Professional-grade instructional videos produced by educational experts. High-definition content that simplifies complex concepts."
-              delay={0.1}
-            />
-            <FeatureCard 
-              icon={BookOpen}
-              title="Digital Materials"
-              description="Interactive worksheets, e-books, and multimedia presentations that align with national standards and curriculum goals."
-              delay={0.2}
-            />
-            <FeatureCard 
-              icon={Library}
-              title="Resource Center Setup"
-              description="Custom-built digital libraries for your school. Organize, manage, and distribute content seamlessly to students and staff."
-              delay={0.3}
-            />
-          </div>
-        </div>
-      </section>
+          <div className="grid md:grid-cols-2 gap-6">
+            {services.map((service, index) => (
+              <motion.div
+                key={service.title}
+                id={service.id}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="bg-white p-8 md:p-10 rounded-3xl border border-slate-200 hover:border-blue-200 hover:shadow-xl transition-all group"
+              >
+                <div className="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center mb-7 group-hover:bg-blue-700 transition-colors">
+                  <service.icon
+                    size={27}
+                    className="text-blue-700 group-hover:text-white transition-colors"
+                  />
+                </div>
 
-      <section className="py-20 bg-brand-900 text-white overflow-hidden relative">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,white_1px,transparent_1px)] bg-[size:40px_40px]" />
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <p className="text-4xl font-bold mb-2">98%</p>
-              <p className="text-brand-200 text-sm uppercase tracking-widest font-semibold">Teacher Satisfaction</p>
-            </div>
-            <div>
-              <p className="text-4xl font-bold mb-2">1.2M</p>
-              <p className="text-brand-200 text-sm uppercase tracking-widest font-semibold">Students Reached</p>
-            </div>
-            <div>
-              <p className="text-4xl font-bold mb-2">500+</p>
-              <p className="text-brand-200 text-sm uppercase tracking-widest font-semibold">Partner Schools</p>
-            </div>
-            <div>
-              <p className="text-4xl font-bold mb-2">15k+</p>
-              <p className="text-brand-200 text-sm uppercase tracking-widest font-semibold">Video Lessons</p>
-            </div>
+                <h3 className="text-2xl font-bold text-slate-950 mb-4">
+                  {service.title}
+                </h3>
+
+                <p className="text-slate-600 leading-relaxed mb-7">
+                  {service.description}
+                </p>
+
+                <Link
+                  to="/solutions"
+                  className="inline-flex items-center gap-2 text-blue-700 font-semibold hover:text-orange-600 transition-colors"
+                >
+                  Explore service
+                  <ArrowRight size={17} />
+                </Link>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="py-24 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-brand-50 rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-brand-100 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl opacity-50" />
-            <div className="relative z-10">
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-8">Ready to elevate your school's digital experience?</h2>
-              <p className="text-xl text-slate-600 mb-12 max-w-2xl mx-auto">
-                Join hundreds of forward-thinking schools that have already transformed their classrooms with Novaelp.
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-slate-950 rounded-[2rem] p-10 md:p-16 lg:p-20 relative overflow-hidden">
+            <div className="absolute -top-32 -right-20 w-96 h-96 rounded-full bg-blue-700/30 blur-3xl" />
+            <div className="absolute -bottom-40 -left-20 w-96 h-96 rounded-full bg-orange-500/20 blur-3xl" />
+
+            <div className="relative max-w-3xl">
+              <span className="text-orange-400 text-sm font-bold uppercase tracking-[0.2em]">
+                Your Next Chapter Starts Here
+              </span>
+
+              <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight mt-5 mb-7">
+                Have a vision? Let's turn it into something remarkable.
+              </h2>
+
+              <p className="text-lg text-slate-300 leading-relaxed mb-10">
+                Whether you're building a brand, improving your digital
+                presence or looking for creative and business support,
+                Novaelp is ready to work with you.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/get-a-demo" className="bg-brand-600 text-white px-10 py-5 rounded-full text-lg font-bold hover:bg-brand-700 transition-all shadow-xl hover:shadow-brand-200">
-                  Get Started Now
-                </Link>
-                <Link to="/get-a-demo" className="bg-white text-slate-700 border border-slate-200 px-10 py-5 rounded-full text-lg font-bold hover:bg-slate-50 transition-all">
-                  Talk to an Expert
-                </Link>
-              </div>
+
+              <Link
+                to="/get-a-demo"
+                className="inline-flex items-center gap-3 bg-orange-500 text-white px-8 py-4 rounded-full font-semibold hover:bg-orange-600 transition-all"
+              >
+                Start a Conversation
+                <ArrowRight size={19} />
+              </Link>
             </div>
           </div>
         </div>
@@ -351,6 +498,38 @@ const Solutions = () => {
       description: "Ready-to-use video lessons covering core subjects. Perfect for flipped classrooms, substitute teaching, or student self-paced learning.",
       features: ["Subject Mastery", "Step-by-step Guides", "Downloadable Notes", "Quiz Integration"]
     }
+  ];
+  const audiences = [
+    {
+      id: "edtech-companies",
+      title: "EdTech Companies",
+      description:
+        "Digital products, video content, web development, and marketing support for education technology businesses.",
+    },
+    {
+      id: "institutions",
+      title: "Institutions",
+      description:
+        "Digital learning resources and technology that help schools and institutions engage learners and support staff.",
+    },
+    {
+      id: "ngos",
+      title: "NGOs",
+      description:
+        "Digital content and platforms that help organizations extend educational programs to more communities.",
+    },
+    {
+      id: "enterprise-startups",
+      title: "Enterprise & Startups",
+      description:
+        "Web development, digital marketing, and people-focused support to help businesses operate and grow.",
+    },
+    {
+      id: "other-organizations",
+      title: "Other Organizations",
+      description:
+        "Flexible digital and business services tailored to organizations with needs beyond these sectors.",
+    },
   ];
 
   return (
@@ -414,6 +593,44 @@ const Solutions = () => {
             </div>
           </motion.div>
         ))}
+      </section>
+
+      <section
+        id="solution-audiences"
+        className="scroll-mt-24 py-24"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 max-w-3xl">
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-brand-600">
+              Who We Serve
+            </span>
+            <h2 className="mt-4 text-4xl font-bold text-slate-900">
+              Solutions for your organization
+            </h2>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {audiences.map((audience) => (
+              <article
+                id={audience.id}
+                key={audience.id}
+                className="scroll-mt-28 rounded-3xl border border-slate-100 bg-white p-8 shadow-sm"
+              >
+                <h3 className="mb-4 text-2xl font-bold text-slate-900">
+                  {audience.title}
+                </h3>
+                <p className="mb-6 leading-relaxed text-slate-600">
+                  {audience.description}
+                </p>
+                <Link
+                  to="/get-a-demo"
+                  className="inline-flex items-center font-bold text-brand-600 hover:underline"
+                >
+                  Discuss your needs <ArrowRight size={16} className="ml-2" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Centered Get A Demo Button */}
@@ -1293,9 +1510,10 @@ const GetADemo = () => {
 
           {/* Info Column */}
           <motion.div 
+            id="contact"
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="space-y-12"
+            className="scroll-mt-28 space-y-12"
           >
             <div>
               <h3 className="text-2xl font-bold text-slate-900 mb-6">Contact Us</h3>
@@ -1358,9 +1576,77 @@ const GetADemo = () => {
   );
 };
 
+const Vacancies = () => (
+  <div className="pt-32 pb-20">
+    <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <span className="text-sm font-bold uppercase tracking-[0.2em] text-brand-600">
+        Careers
+      </span>
+      <h1 className="mb-6 mt-4 text-5xl font-bold text-slate-900">
+        Vacancies at Novaelp
+      </h1>
+      <p className="mb-8 text-xl leading-relaxed text-slate-600">
+        Interested in contributing to technology, creativity, and digital
+        innovation? Contact our team to learn about current opportunities.
+      </p>
+      <Link
+        to="/get-a-demo#contact"
+        className="inline-flex items-center rounded-full bg-brand-600 px-8 py-4 font-semibold text-white transition-colors hover:bg-brand-700"
+      >
+        Contact our team <ArrowRight size={18} className="ml-2" />
+      </Link>
+    </section>
+  </div>
+);
+
+const Forum = () => (
+  <div className="pt-32 pb-20">
+    <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <span className="text-sm font-bold uppercase tracking-[0.2em] text-brand-600">
+        Community
+      </span>
+      <h1 className="mb-6 mt-4 text-5xl font-bold text-slate-900">
+        Novaelp Forum
+      </h1>
+      <p className="mb-8 text-xl leading-relaxed text-slate-600">
+        A space for conversations about digital learning, technology, and
+        business growth. Contact us for information about community discussions
+        and ways to participate.
+      </p>
+      <Link
+        to="/get-a-demo#contact"
+        className="inline-flex items-center rounded-full bg-brand-600 px-8 py-4 font-semibold text-white transition-colors hover:bg-brand-700"
+      >
+        Contact our team <ArrowRight size={18} className="ml-2" />
+      </Link>
+    </section>
+  </div>
+);
+
+const HashScrollManager = () => {
+  const { pathname, hash } = useLocation();
+
+  React.useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      if (hash) {
+        const targetId = decodeURIComponent(hash.slice(1));
+        document.getElementById(targetId)?.scrollIntoView({ block: "start" });
+        return;
+      }
+
+      window.scrollTo(0, 0);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname, hash]);
+
+  return null;
+};
+
 export default function App() {
   return (
     <Router>
+      <HashScrollManager />
       <div className="min-h-screen selection:bg-brand-100 selection:text-brand-900">
         <Navbar />
         <main>
@@ -1372,6 +1658,8 @@ export default function App() {
             <Route path="/blog/digital-education-taking-over" element={<BlogPost />} />
             <Route path="/blog/start-an-online-school" element={<BlogPostEntrepreneurship />} />
             <Route path="/get-a-demo" element={<GetADemo />} />
+            <Route path="/vacancies" element={<Vacancies />} />
+            <Route path="/forum" element={<Forum />} />
           </Routes>
         </main>
         <Footer />
