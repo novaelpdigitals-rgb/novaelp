@@ -13,8 +13,8 @@ export default async function handler(req, res) {
     jobTitle,
     organization,
     phone,
-    schoolLevel,
-    studentCount,
+    organizationType,
+    serviceInterest,
     country,
     message,
   } = req.body ?? {};
@@ -36,7 +36,7 @@ export default async function handler(req, res) {
 
     const toAddress = process.env.DEMO_REQUEST_TO || "novaelpdigitals@gmail.com";
 
-    const subject = "New Novaelp Demo Request";
+    const subject = "New Novaelp Website Inquiry";
 
     const text = [
       "A new demo request was submitted from the Novaelp website:",
@@ -45,13 +45,13 @@ export default async function handler(req, res) {
       `Last Name: ${lastName}`,
       `Work Email: ${email}`,
       `Job Title: ${jobTitle || ""}`,
-      `School / Organization: ${organization || ""}`,
+      `Organization: ${organization || ""}`,
       `Phone Number: ${phone || ""}`,
-      `School Level: ${schoolLevel || ""}`,
-      `Number of Students: ${studentCount || ""}`,
+      `Organization Type: ${organizationType || ""}`,
+      `Service of Interest: ${serviceInterest || ""}`,
       `Country: ${country || ""}`,
       "",
-      "How can we help?",
+      "Goals and needs:",
       message || "",
     ].join("\n");
 
